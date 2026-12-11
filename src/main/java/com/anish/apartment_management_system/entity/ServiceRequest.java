@@ -3,10 +3,15 @@ package com.anish.apartment_management_system.entity;
 import com.anish.apartment_management_system.entity.enums.ServiceCategory;
 import com.anish.apartment_management_system.entity.enums.ServiceRequestStatus;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.Instant;
 
 @Entity
 @Table(name = "service_request")
+@Getter
+@Setter
 public class ServiceRequest {
 
     @Id
@@ -45,30 +50,5 @@ public class ServiceRequest {
         updatedAt = Instant.now();
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
 
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
-
-    public ServiceCategory getCategory() { return category; }
-    public void setCategory(ServiceCategory category) { this.category = category; }
-
-    public ServiceRequestStatus getStatus() { return status; }
-    public void setStatus(ServiceRequestStatus status) { this.status = status; }
-
-    public Resident getResident() { return resident; }
-    public void setResident(Resident resident) { this.resident = resident; }
-
-    public Staff getAssignedStaff() { return assignedStaff; }
-    public void setAssignedStaff(Staff assignedStaff) { this.assignedStaff = assignedStaff; }
-
-    public Instant getCreatedAt() { return createdAt; }
-    public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
-
-    public Instant getUpdatedAt() { return updatedAt; }
-    public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
 }

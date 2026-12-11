@@ -7,12 +7,14 @@ import com.anish.apartment_management_system.entity.enums.ServiceRequestStatus;
 import com.anish.apartment_management_system.entity.enums.VisitorRequestStatus;
 import com.anish.apartment_management_system.exception.ResourceNotFoundException;
 import com.anish.apartment_management_system.repository.*;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class ApartmentService {
 
     private final ApartmentRepository apartmentRepository;
@@ -24,24 +26,6 @@ public class ApartmentService {
     private final ServiceRequestRepository serviceRequestRepository;
     private final VisitorRequestRepository visitorRequestRepository;
 
-    public ApartmentService(
-            ApartmentRepository apartmentRepository,
-            BlockRepository blockRepository,
-            FlatRepository flatRepository,
-            ParkingSlotRepository parkingSlotRepository,
-            ResidentRepository residentRepository,
-            StaffRepository staffRepository,
-            ServiceRequestRepository serviceRequestRepository,
-            VisitorRequestRepository visitorRequestRepository) {
-        this.apartmentRepository = apartmentRepository;
-        this.blockRepository = blockRepository;
-        this.flatRepository = flatRepository;
-        this.parkingSlotRepository = parkingSlotRepository;
-        this.residentRepository = residentRepository;
-        this.staffRepository = staffRepository;
-        this.serviceRequestRepository = serviceRequestRepository;
-        this.visitorRequestRepository = visitorRequestRepository;
-    }
 
     public ApartmentResponse getApartment() {
         Apartment apartment = apartmentRepository.findAll().stream().findFirst()

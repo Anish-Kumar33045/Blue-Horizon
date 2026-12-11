@@ -2,10 +2,15 @@ package com.anish.apartment_management_system.entity;
 
 import com.anish.apartment_management_system.entity.enums.NoticeVisibility;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.Instant;
 
 @Entity
 @Table(name = "notice")
+@Getter
+@Setter
 public class Notice {
 
     @Id
@@ -36,24 +41,4 @@ public class Notice {
         updatedAt = Instant.now();
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-
-    public String getContent() { return content; }
-    public void setContent(String content) { this.content = content; }
-
-    public NoticeVisibility getVisibility() { return visibility; }
-    public void setVisibility(NoticeVisibility visibility) { this.visibility = visibility; }
-
-    public User getCreatedBy() { return createdBy; }
-    public void setCreatedBy(User createdBy) { this.createdBy = createdBy; }
-
-    public Instant getCreatedAt() { return createdAt; }
-    public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
-
-    public Instant getUpdatedAt() { return updatedAt; }
-    public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
 }

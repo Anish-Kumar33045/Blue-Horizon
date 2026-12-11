@@ -1,10 +1,15 @@
 package com.anish.apartment_management_system.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.LocalDate;
 
 @Entity
 @Table(name = "resident")
+@Getter
+@Setter
 public class Resident {
 
     @Id
@@ -25,18 +30,4 @@ public class Resident {
     @Column(length = 50)
     private String ownershipType = "OWNER";
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public User getUser() { return user; }
-    public void setUser(User user) { this.user = user; }
-
-    public Flat getFlat() { return flat; }
-    public void setFlat(Flat flat) { this.flat = flat; }
-
-    public LocalDate getMoveInDate() { return moveInDate; }
-    public void setMoveInDate(LocalDate moveInDate) { this.moveInDate = moveInDate; }
-
-    public String getOwnershipType() { return ownershipType; }
-    public void setOwnershipType(String ownershipType) { this.ownershipType = ownershipType; }
 }

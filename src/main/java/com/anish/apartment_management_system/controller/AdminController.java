@@ -3,6 +3,7 @@ package com.anish.apartment_management_system.controller;
 import com.anish.apartment_management_system.dto.Dtos.*;
 import com.anish.apartment_management_system.service.*;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,6 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin")
+@RequiredArgsConstructor
 public class AdminController {
 
     private final ApartmentService apartmentService;
@@ -21,20 +23,6 @@ public class AdminController {
     private final NoticeService noticeService;
     private final VisitorService visitorService;
 
-    public AdminController(
-            ApartmentService apartmentService,
-            ResidentService residentService,
-            StaffService staffService,
-            ServiceRequestService serviceRequestService,
-            NoticeService noticeService,
-            VisitorService visitorService) {
-        this.apartmentService = apartmentService;
-        this.residentService = residentService;
-        this.staffService = staffService;
-        this.serviceRequestService = serviceRequestService;
-        this.noticeService = noticeService;
-        this.visitorService = visitorService;
-    }
 
     @GetMapping("/dashboard")
     public ResponseEntity<DashboardStats> dashboard() {

@@ -8,6 +8,7 @@ import com.anish.apartment_management_system.entity.enums.Role;
 import com.anish.apartment_management_system.repository.NoticeRepository;
 import com.anish.apartment_management_system.repository.UserRepository;
 import com.anish.apartment_management_system.service.ApartmentService;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,36 +18,21 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
+@RequiredArgsConstructor
 public class DataSeeder implements CommandLineRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DataSeeder.class);
 
-    private final boolean seedEnabled;
+
     private final ApartmentService apartmentService;
     private final UserRepository userRepository;
     private final NoticeRepository noticeRepository;
     private final PasswordEncoder passwordEncoder;
 
-    private final String adminEmail;
-    private final String adminPassword;
+    @Value("${app.seed.enabled:true}") boolean seedEnabled;
+    @Value("${app.seed.admin-email}") String adminEmail;
+    @Value("${app.seed.admin-password}") String adminPassword;
 
-    public DataSeeder(
-            @Value("${app.seed.enabled:true}") boolean seedEnabled,
-            @Value("${app.seed.admin-email}") String adminEmail,
-            @Value("${app.seed.admin-password}") String adminPassword,
-            ApartmentService apartmentService,
-            UserRepository userRepository,
-            NoticeRepository noticeRepository,
-            PasswordEncoder passwordEncoder) {
-
-        this.seedEnabled = seedEnabled;
-        this.adminEmail = adminEmail;
-        this.adminPassword = adminPassword;
-        this.apartmentService = apartmentService;
-        this.userRepository = userRepository;
-        this.noticeRepository = noticeRepository;
-        this.passwordEncoder = passwordEncoder;
-    }
 
     @Override
     @Transactional
